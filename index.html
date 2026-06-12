@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💕 S y S 💕</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    transition:1.5s;
+}
+
+/* Fondo que aparece después del botón */
+.fondo-amor{
+    background:
+    linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),
+    url("https://i.pinimg.com/originals/cb/d5/d5/cbd5d539b48d56b4610c8488b16568ec.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+/* Texto principal */
+.titulo{
+    font-size:55px;
+    color:white;
+    font-weight:bold;
+    text-shadow:0 0 15px black;
+    margin-bottom:20px;
+}
+
+/* Imagen de Fuz Tea */
+.fuztea{
+    width:180px;
+    margin-bottom:20px;
+    border-radius:20px;
+    filter:
+        drop-shadow(0 0 20px rgba(255,255,255,.5))
+        drop-shadow(0 0 30px rgba(255,0,100,.4));
+    animation:flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* Corazón grande */
+.heart{
+    font-size:140px;
+    animation:latido 1s infinite;
+}
+
+@keyframes latido{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.2);
+    }
+}
+
+/* Botón */
+button{
+    margin-top:20px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff2d55;
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,45,85,.5);
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Mensaje romántico */
+#mensaje{
+    display:none;
+    color:white;
+    font-size:55px;
+    font-weight:bold;
+    text-shadow:
+        0 0 10px black,
+        0 0 20px black;
+    z-index:10;
+    animation:aparecer 2s ease;
+    padding:20px;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:scale(.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* Corazones flotantes */
+.floating-heart{
+    position:absolute;
+    pointer-events:none;
+    animation:subir 8s linear forwards;
+    filter:drop-shadow(0 0 10px rgba(255,0,60,.8));
+}
+
+@keyframes subir{
+    0%{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-150px) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="inicio">
+
+    <div class="titulo">
+        💕 S y S 💕
+    </div>
+
+    <img
+    class="fuztea"
+    src="https://www.soriana.com/on/demandware.static/-/Sites-soriana-grocery-master-catalog/default/dw773c1fa8/images/product/7501055317875_A.jpg"
+    alt="Fuz Tea">
+
+    <div class="heart">❤️</div>
+
+    <button onclick="mostrarAmor()">
+        Pícale aquí ❤️
+    </button>
+
+</div>
+
+<div id="mensaje">
+    Te amo mi princesa Sof 💖<br>
+    Eres lo más hermoso de mi vida ❤️
+</div>
+
+<script>
+
+function mostrarAmor(){
+
+    document.body.classList.add("fondo-amor");
+
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("mensaje").style.display = "block";
+
+    setInterval(crearCorazon,150);
+}
+
+function crearCorazon(){
+
+    const corazones = [
+        "❤️","💖","💘","💕",
+        "💗","💞","💓","💝"
+    ];
+
+    const corazon = document.createElement("div");
+
+    corazon.classList.add("floating-heart");
+
+    corazon.innerHTML =
+        corazones[Math.floor(Math.random()*corazones.length)];
+
+    corazon.style.left =
+        Math.random()*100 + "vw";
+
+    corazon.style.fontSize =
+        (25 + Math.random()*60) + "px";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    },8000);
+}
+
+/* Corazones flotando desde el inicio */
+setInterval(()=>{
+    if(document.getElementById("inicio").style.display !== "none"){
+        crearCorazon();
+    }
+},300);
+
+</script>
+
+</body>
+</html>
